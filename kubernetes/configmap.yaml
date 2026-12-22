@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: clouddeploy
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clouddeploy-config
+  namespace: clouddeploy
+data:
+  ENVIRONMENT: "kubernetes"
+  LOG_LEVEL: "INFO"
+  POSTGRES_DB: "clouddeploy"
+  POSTGRES_USER: "clouddeploy"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: clouddeploy-secrets
+  namespace: clouddeploy
+type: Opaque
+stringData:
+  # Replace before deploying to any shared or production cluster
+  POSTGRES_PASSWORD: "clouddeploy-change-me"
+  DATABASE_URL: "postgresql+psycopg://clouddeploy:clouddeploy-change-me@postgres:5432/clouddeploy"

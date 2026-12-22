@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+test_clouddeploy.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+.terraform.lock.hcl
+
+# Ansible
+*.retry
+ansible/inventory/hosts.ini
+
+# Backups & local data
+backups/
+*.sql.gz
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

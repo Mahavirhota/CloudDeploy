@@ -1,0 +1,14 @@
+.git
+.github
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.venv
+venv
+tests
+test_clouddeploy.db
+.env
+.env.*
+*.md
+*.log
